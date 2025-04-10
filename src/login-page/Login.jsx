@@ -1,0 +1,91 @@
+import React, { useState } from "react";
+import "../register-page/Register.css"; // Reusing the same CSS for consistency
+import axios from "axios";
+
+const Login = () => {
+    const [formData, setFormData] = useState({
+        email: "",
+        password: "",
+    });
+
+    const handleChange = (e) => {
+        const { name, value } = e.target;
+        setFormData((prev) => ({
+            ...prev,
+            [name]: value,
+        }));
+    };
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+
+        try {
+            const response = await axios.post("http://localhost:8081/api/auth/login", formData, {
+                headers: {
+                    "Content-Type": "application/json"
+                }
+            });
+            const token = response.data.token;
+            console.log("Token id ---------->" + token);
+
+            localStorage.setItem("authToken", token);
+
+            alert(response.data); // adjust depending on your backend response
+        } catch (error) {
+            console.error("Error during login:", error);
+            if (error.response && error.response.data) {
+                alert("Login failed: " + error.response.data);
+            } else {
+                alert("Login failed: " + error.message);
+            }
+        }
+    };
+
+    return (
+        <div className="container">
+            <div className="form-box">
+                <h2>Welcome Back</h2>
+                <p className="subtext">Login to your account and continue your journey.</p>
+                <form onSubmit={handleSubmit}>
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="Email"
+                        value={formData.email}
+                        onChange={handleChange}
+                        required
+                    />
+                    <input
+                        type="password"
+                        name="password"
+                        placeholder="Password"
+                        value={formData.password}
+                        onChange={handleChange}
+                        required
+                    />
+                    <div className="checkbox-row">
+                        <input type="checkbox" id="remember" />
+                        <label htmlFor="remember">Remember me</label>
+                    </div>
+                    <button type="submit" className="primary-btn">Login now</button>
+                </form>
+                <div className="divider">
+                    <hr />
+                    <span>or</span>
+                    <hr />
+                </div>
+                <button className="outline-btn">Register now</button>
+                <button
+                    className="google-btn"
+                    onClick={() => window.location.href = '/oauth2/authorization/google'}
+                >
+                    <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" />
+                    Login with Google
+                </button>
+
+            </div>
+        </div>
+    );
+};
+
+export default Login;
