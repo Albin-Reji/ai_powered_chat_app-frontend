@@ -1,12 +1,15 @@
 import React, { useState } from "react";
 import "../register-page/Register.css"; // Reusing the same CSS for consistency
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
 const Login = () => {
     const [formData, setFormData] = useState({
         email: "",
         password: "",
     });
+
+    const navigate = useNavigate();
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -29,6 +32,7 @@ const Login = () => {
             console.log("Token id ---------->" + token);
 
             localStorage.setItem("authToken", token);
+            navigate("/chat");
 
             alert(response.data); // adjust depending on your backend response
         } catch (error) {
@@ -36,7 +40,7 @@ const Login = () => {
             if (error.response && error.response.data) {
                 alert("Login failed: " + error.response.data);
             } else {
-                alert("Login failed: " + error.message);
+                navigate("/error", { state: { errorMessage: "Login failed !!!!" } })
             }
         }
     };
@@ -77,7 +81,7 @@ const Login = () => {
                 <button className="outline-btn">Register now</button>
                 <button
                     className="google-btn"
-                    onClick={() => window.location.href = '/oauth2/authorization/google'}
+                    onClick={() => window.location.href = 'http://localhost:/8081oauth2/authorization/google'}
                 >
                     <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" />
                     Login with Google

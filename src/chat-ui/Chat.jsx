@@ -22,9 +22,14 @@ function Chat() {
         setMessages((prev) => [...prev, userMessage]);
 
         try {
+            const token = localStorage.getItem("authToken");
+
+            console.log("The Token Genreated from login : " + token);
+
             const response = await fetch("http://localhost:8082/api/chat", {
                 method: "POST",
                 headers: {
+                    "Authorization": `Bearer ${token}`,
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({ text: currentInput })

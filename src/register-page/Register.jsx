@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import "./Register.css";
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
+import ErrorPage from "../error-page/ErrorPage";
 
 const Register = () => {
     const [formData, setFormData] = useState({
@@ -8,6 +10,8 @@ const Register = () => {
         email: "",
         password: "",
     });
+
+    const navigate = useNavigate();
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -25,6 +29,7 @@ const Register = () => {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
+
                 },
                 body: JSON.stringify(formData)
             });
@@ -34,11 +39,17 @@ const Register = () => {
                 throw new Error(errorMessage);
             }
 
-            const result = await response.json();
-            alert(result);
+
+            //auth token generated when registration is completed
+            localStorage.setItem("authToken", result.token);
+
+            navigate("/success", { state: { message: "Registration Successfull..... " } });
+            await new Promise(resolve => setTimeout(resolve, 5000));
+            navigate("/login");
+
         } catch (error) {
             console.error("Error during registration:", error);
-            alert("Registration failed: " + error.message);
+
         }
     };
 
