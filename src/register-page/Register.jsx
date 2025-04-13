@@ -38,7 +38,7 @@ const Register = () => {
                 const errorMessage = await response.text();
                 throw new Error(errorMessage);
             }
-
+            const result = await response.json();
 
             //auth token generated when registration is completed
             localStorage.setItem("authToken", result.token);
