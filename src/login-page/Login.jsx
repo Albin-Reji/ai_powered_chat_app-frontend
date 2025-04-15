@@ -26,7 +26,8 @@ const Login = () => {
             const response = await axios.post("http://localhost:8081/api/auth/login", formData, {
                 headers: {
                     "Content-Type": "application/json"
-                }
+                },
+                credentials: "include",
             });
             const token = response.data.token;
             console.log("Token id ---------->" + token);

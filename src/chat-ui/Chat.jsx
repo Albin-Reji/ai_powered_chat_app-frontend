@@ -28,6 +28,7 @@ function Chat() {
 
             const response = await fetch("http://localhost:8082/api/chat", {
                 method: "POST",
+                credentials: "include",
                 headers: {
                     "Authorization": `Bearer ${token}`,
                     "Content-Type": "application/json"
