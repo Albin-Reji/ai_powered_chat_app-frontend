@@ -6,6 +6,7 @@ import Chat from './chat-ui/Chat';
 import Success from './success-page/Success';
 import ErrorPage from './error-page/ErrorPage';
 import UserPage from './user-page/Userpage';
+import Logout from './logout/Logout';
 
 function App() {
   const [count, setCount] = useState(0)
@@ -16,10 +17,11 @@ function App() {
         <Routes>
           <Route path="/register" element={<Register />} />
           <Route path="/login" element={<Login />} />
-          <Route path="/chat" element={<Chat />} />
+          <Route path="/chat/:id" element={<Chat />} />
           <Route path="/success" element={<Success />} />
           <Route path="/error" element={<ErrorPage />} />
           <Route path="/user-info" element={<UserPage />} />
+          <Route path="/logout" element={<Logout />} />
         </Routes>
       </Router>
     </>

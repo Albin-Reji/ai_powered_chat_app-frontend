@@ -37,6 +37,10 @@ function Chat() {
             });
 
             const data = await response.json();
+            console.log("THE AUTH TOKEN -->", token);
+            console.log("______________________________________________________________________");
+            console.log("USERNAME FROM LOCAL STORAGE: " + localStorage.getItem("username"));
+
             console.log("THE SERVER DATA IS -->", data.text);
 
             const botMessage = { text: data.text, sender: "GeminiGPT" };

@@ -30,12 +30,14 @@ const Login = () => {
                 credentials: "include",
             });
             const token = response.data.token;
+            console.log("id ---------->" + response.data.id);
+            console.log("Username ---------->" + response.data.username);
+            localStorage.setItem("username", response.data.username)
             console.log("Token id ---------->" + token);
 
             localStorage.setItem("authToken", token);
-            navigate("/chat");
+            navigate("/chat/" + response.data.id);
 
-            alert(response.data); // adjust depending on your backend response
         } catch (error) {
             console.error("Error during login:", error);
             if (error.response && error.response.data) {
