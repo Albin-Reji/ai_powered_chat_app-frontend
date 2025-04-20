@@ -4,10 +4,14 @@ import "./ChatUI.css";
 import hljs from "highlight.js";
 import "highlight.js/styles/vs2015.css";
 import Sidebar from "../sidebar/Sidebar";
+import { useParams } from "react-router-dom";
 
 function Chat() {
     const [messages, setMessages] = useState([]);
+    const userUUID = useParams("id")
+    console.log("USER UUID IN CHAT JSX IS" + JSON.stringify(userUUID))
 
+    localStorage.setItem("userUUID", userUUID)
     const [chatData, setChatData] = useState([]);
     const [input, setInput] = useState("");
     const [isLoading, setIsLoading] = useState(false);
