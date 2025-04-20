@@ -8,9 +8,9 @@ import { useParams } from "react-router-dom";
 
 function PrevChat() {
     const [messages, setMessages] = useState([]);
-    const { userUUID, chat_id } = useParams();
+    const { id, chat_id } = useParams();
     console.log("Chat ID >>>", chat_id);
-    console.log("User UUID >>>", userUUID);
+    console.log("User UUID >>>", id);
 
 
     const [chatData, setChatData] = useState([]);

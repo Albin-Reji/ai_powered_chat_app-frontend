@@ -18,10 +18,7 @@ const Sidebar = () => {
   const handleItemClick = (chat_id) => {
 
 
-    console.log("id is ::::::::::" + id);
-
-    const userUUID = localStorage.getItem("userUUID");
-    console.log("USER UUID in Sidebar >>>", userUUID);
+    console.log("id is ::::::::::" + JSON.stringify(id));
     navigate(`/chat/${id}/${chat_id}`);
   };
 
