@@ -7,6 +7,7 @@ import Success from './success-page/Success';
 import ErrorPage from './error-page/ErrorPage';
 import UserPage from './user-page/Userpage';
 import Logout from './logout/Logout';
+import Sidebar from './sidebar/Sidebar';
 
 function App() {
   const [count, setCount] = useState(0)
@@ -22,6 +23,7 @@ function App() {
           <Route path="/error" element={<ErrorPage />} />
           <Route path="/user-info" element={<UserPage />} />
           <Route path="/logout" element={<Logout />} />
+          <Route path="/sidebar" element={<Sidebar />} />
         </Routes>
       </Router>
     </>

@@ -97,7 +97,8 @@ const Register = () => {
                     <span>or</span>
                     <hr />
                 </div>
-                <button className="outline-btn">Login now</button>
+                <button className="outline-btn"
+                    onClick={() => window.location.href = '/login'}>Login now</button>
                 <button
                     className="google-btn"
                     onClick={() => window.location.href = 'http://localhost:8081/oauth2/authorization/google'}

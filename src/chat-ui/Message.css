@@ -7,14 +7,14 @@
   }
   
   .sent {
-    background-color: #373434;
+    background-color: #2d2c2c;
     color:  #f1f5f9;
     align-self: flex-end;
     border-bottom-right-radius: 4px;
   }
   
   .received {
-    background-color: #373434;
+    background-color: #2d2c2c;
     color: #f1f5f9;
     align-self: flex-start;
     border-bottom-left-radius: 4px;

@@ -1,31 +1,29 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Message from "./Message";
 import "./ChatUI.css";
-import { useEffect } from "react";
 import hljs from "highlight.js";
-import "highlight.js/styles/vs2015.css";;
+import "highlight.js/styles/vs2015.css";
+import Sidebar from "../sidebar/Sidebar";
 
 function Chat() {
     const [messages, setMessages] = useState([]);
+
+    const [chatData, setChatData] = useState([]);
     const [input, setInput] = useState("");
     const [isLoading, setIsLoading] = useState(false);
+
     const handleSend = async (e) => {
         e.preventDefault();
         if (!input.trim()) return;
+        const currentInput = input;
+        setInput("");
+        setIsLoading(true);
 
-        const currentInput = input; // store before clearing
-        setInput("");               // ← Clear input immediately
-        setIsLoading(true);         // ← Show loading
-
-        // Add user message
         const userMessage = { text: currentInput, sender: "You" };
         setMessages((prev) => [...prev, userMessage]);
 
         try {
             const token = localStorage.getItem("authToken");
-
-            console.log("The Token Genreated from login : " + token);
-
             const response = await fetch("http://localhost:8082/api/chat", {
                 method: "POST",
                 credentials: "include",
@@ -37,12 +35,6 @@ function Chat() {
             });
 
             const data = await response.json();
-            console.log("THE AUTH TOKEN -->", token);
-            console.log("______________________________________________________________________");
-            console.log("USERNAME FROM LOCAL STORAGE: " + localStorage.getItem("username"));
-
-            console.log("THE SERVER DATA IS -->", data.text);
-
             const botMessage = { text: data.text, sender: "GeminiGPT" };
             setMessages((prev) => [...prev, botMessage]);
         } catch (error) {
@@ -52,7 +44,7 @@ function Chat() {
                 { text: "Failed to get response", sender: "GeminiGPT" }
             ]);
         } finally {
-            setIsLoading(false); // ← Hide loading
+            setIsLoading(false);
         }
     };
 
@@ -63,38 +55,68 @@ function Chat() {
         }
     };
 
+    useEffect(() => {
+        const fetchMessages = async () => {
+            try {
+                const token = localStorage.getItem("authToken");
+                const response = await fetch("http://localhost:8082/api/chat/get-all", {
+                    method: "GET",
+                    credentials: "include",
+                    headers: {
+                        "Authorization": `Bearer ${token}`,
+                        "Content-Type": "application/json"
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error("Failed to fetch messages");
+                }
+
+                const data = await response.json();
+                console.log(data);
+
+                // Assuming response is an array of messages like: [{text: "...", sender: "..."}]
+                setChatData(data);
+            } catch (error) {
+                console.error("Error fetching messages:", error);
+            }
+        };
+
+        fetchMessages();
+    }, []);
+
 
     useEffect(() => {
         hljs.highlightAll();
     }, [messages]);
 
-
     return (
-        <div className="chat-container">
-            <div className="chat-header">GeminiGPT</div>
-
-            <div className="chat-body">
-                {messages.map((msg, index) => (
-                    <Message key={index} sender={msg.sender} text={msg.text} />
-                ))}
-                {isLoading && (
-                    <div className="message received loading">
-                        <p><i><span className="dot-flashing"></span> Thinking...</i></p>
-                    </div>
-                )}
+        <div className="layout">
+            <Sidebar />
+            <div className="chat-container" >
+                <div className="chat-header">GeminiGPT</div>
+                <div className="chat-body">
+                    {messages.map((msg, index) => (
+                        <Message key={index} sender={msg.sender} text={msg.text} />
+                    ))}
+                    {isLoading && (
+                        <div className="message received loading">
+                            <p><i><span className="dot-flashing"></span> Thinking...</i></p>
+                        </div>
+                    )}
+                </div>
+                <form className="chat-input" onSubmit={handleSend}>
+                    <textarea
+                        placeholder="Type a message..."
+                        value={input}
+                        onChange={(e) => setInput(e.target.value)}
+                        onKeyDown={handleKeyDown}
+                        rows={1}
+                        disabled={isLoading}
+                    />
+                    <button type="submit" disabled={isLoading}>➤</button>
+                </form>
             </div>
-
-            <form className="chat-input" onSubmit={handleSend}>
-                <textarea
-                    placeholder="Type a message..."
-                    value={input}
-                    onChange={(e) => setInput(e.target.value)}
-                    onKeyDown={handleKeyDown}
-                    rows={1}
-                    disabled={isLoading}
-                />
-                <button type="submit" disabled={isLoading}>➤</button>
-            </form>
         </div>
     );
 }
