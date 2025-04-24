@@ -92,7 +92,7 @@ function Chat() {
         fetchMessages();
 
         // Poll every 3 seconds
-        const interval = setInterval(fetchMessages, 5000);
+        const interval = setInterval(fetchMessages, 1000);
 
         // Cleanup interval on unmount
         return () => clearInterval(interval);

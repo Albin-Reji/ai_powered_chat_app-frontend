@@ -81,10 +81,11 @@ const Login = () => {
                     <span>or</span>
                     <hr />
                 </div>
-                <button className="outline-btn">Register now</button>
+                <button className="outline-btn"
+                    onClick={() => window.location.href = '/register'}>Register now</button>
                 <button
                     className="google-btn"
-                    onClick={() => window.location.href = 'http://localhost:/8081oauth2/authorization/google'}
+                    onClick={() => window.location.href = 'http://localhost:8081/oauth2/authorization/google'}
                 >
                     <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" />
                     Login with Google
