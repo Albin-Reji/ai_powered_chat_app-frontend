@@ -9,31 +9,12 @@ const Sidebar = () => {
   const { userId } = useParams();
   const navigate = useNavigate();
 
-  // Helper function to format date labels (e.g., "Today", "Yesterday", etc.)
   const getTimeLabel = (sessionDate) => {
-    const today = moment();
-    const sessionMoment = moment(sessionDate);
-    const daysBetween = today.diff(sessionMoment, 'days');
-    console.log("SEESION DATE: " + sessionDate + "  Days Between :" + daysBetween);
+    console.log("CURRENT DATE IS :" + sessionDate);
 
-
-    if (daysBetween === 0) {
-      return 'Today';
-    } else if (daysBetween === 1) {
-      q
-      return 'Yesterday';
-    } else if (daysBetween < 7) {
-      return `${daysBetween} days ago`;
-    } else if (daysBetween < 14) {
-      return 'A week ago';
-    } else if (daysBetween < 30) {
-      return `${Math.floor(daysBetween / 7)} weeks ago`;
-    } else if (daysBetween < 60) {
-      return 'A month ago';
-    } else {
-      return `${Math.floor(daysBetween / 30)} months ago`;
-    }
+    return moment(sessionDate).fromNow(true); // e.g., "3 days ago", "a month ago"
   };
+
 
 
   useEffect(() => {

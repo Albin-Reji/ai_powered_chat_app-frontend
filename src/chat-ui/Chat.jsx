@@ -9,6 +9,7 @@ import { useParams } from "react-router-dom";
 function Chat() {
     const [messages, setMessages] = useState([]);
     const { userId, sessionId } = useParams();
+    const [refreshCount, setRefreshCount] = useState(0);
 
     console.log("USER SESSION ID IS" + JSON.stringify(sessionId))
     console.log("USER UUID IN CHAT JSX IS" + JSON.stringify(userId))
@@ -40,14 +41,15 @@ function Chat() {
             });
 
             const data = await response.json();
-            const botMessage = { text: data.text, sender: "GeminiGPT" };
+            const botMessage = { text: data.text, sender: "Ai" };
             setMessages((prev) => [...prev, botMessage]);
         } catch (error) {
             console.error("Error sending message:", error);
             setMessages((prev) => [
                 ...prev,
-                { text: "Failed to get response", sender: "GeminiGPT" }
+                { text: "Failed to get response", sender: "Ai" }
             ]);
+            setRefreshCount((prev) => prev + 1);
         } finally {
             setIsLoading(false);
         }
@@ -80,6 +82,7 @@ function Chat() {
                 const data = await response.json();
                 console.log(data);
                 setMessages(data);
+                setRefreshCount((prev) => prev + 1);
             } catch (error) {
                 console.error("Error fetching messages:", error);
             }
@@ -102,7 +105,7 @@ function Chat() {
 
     return (
         <div className="layout">
-            <Sidebar />
+            <Sidebar key={refreshCount} />
             <div className="chat-container" >
                 <div className="chat-header">GeminiGPT</div>
                 <div className="chat-body">
