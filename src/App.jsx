@@ -19,7 +19,7 @@ function App() {
         <Routes>
           <Route path="/register" element={<Register />} />
           <Route path="/login" element={<Login />} />
-          <Route path="/chat/:id" element={<Chat />} />
+          <Route path="/c/:userId/chat/:sessionId" element={<Chat />} />
           <Route path="/success" element={<Success />} />
           <Route path="/error" element={<ErrorPage />} />
           <Route path="/user-info" element={<UserPage />} />

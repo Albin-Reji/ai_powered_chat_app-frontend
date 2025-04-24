@@ -41,3 +41,18 @@
   .sidebar-item:hover {
     color: #3d3e3e;
   }
+  /* Sidebar.css */
+.sidebar-item {
+  cursor: pointer;
+  padding: 8px;
+}
+
+.sidebar-item:hover {
+  background-color: #f0f0f0;
+}
+
+.time-label {
+  color: #50a8c5; /* Light blue color */
+  font-weight: bold;
+}
+

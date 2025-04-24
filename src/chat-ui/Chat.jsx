@@ -8,10 +8,11 @@ import { useParams } from "react-router-dom";
 
 function Chat() {
     const [messages, setMessages] = useState([]);
-    const userUUID = useParams("id")
-    console.log("USER UUID IN CHAT JSX IS" + JSON.stringify(userUUID))
+    const { userId, sessionId } = useParams();
 
-    localStorage.setItem("userUUID", userUUID)
+    console.log("USER SESSION ID IS" + JSON.stringify(sessionId))
+    console.log("USER UUID IN CHAT JSX IS" + JSON.stringify(userId))
+    localStorage.setItem("userId", userId)
     const [chatData, setChatData] = useState([]);
     const [input, setInput] = useState("");
     const [isLoading, setIsLoading] = useState(false);
@@ -28,7 +29,7 @@ function Chat() {
 
         try {
             const token = localStorage.getItem("authToken");
-            const response = await fetch("http://localhost:8082/api/chat", {
+            const response = await fetch(`http://localhost:8082/api/chat/${userId}/${sessionId}`, {
                 method: "POST",
                 credentials: "include",
                 headers: {
@@ -63,7 +64,7 @@ function Chat() {
         const fetchMessages = async () => {
             try {
                 const token = localStorage.getItem("authToken");
-                const response = await fetch("http://localhost:8082/api/chat/get-all", {
+                const response = await fetch("http://localhost:8082/api/chat/get-all/" + sessionId, {
                     method: "GET",
                     credentials: "include",
                     headers: {
@@ -78,16 +79,21 @@ function Chat() {
 
                 const data = await response.json();
                 console.log(data);
-
-                // Assuming response is an array of messages like: [{text: "...", sender: "..."}]
-                setChatData(data);
+                setMessages(data);
             } catch (error) {
                 console.error("Error fetching messages:", error);
             }
         };
 
+        // Initial fetch
         fetchMessages();
-    }, []);
+
+        // Poll every 3 seconds
+        const interval = setInterval(fetchMessages, 5000);
+
+        // Cleanup interval on unmount
+        return () => clearInterval(interval);
+    }, [sessionId]);  // Also rerun effect if sessionId changes
 
 
     useEffect(() => {

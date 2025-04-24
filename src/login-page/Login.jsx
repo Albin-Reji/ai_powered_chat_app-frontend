@@ -36,7 +36,7 @@ const Login = () => {
             console.log("Token id ---------->" + token);
 
             localStorage.setItem("authToken", token);
-            navigate("/chat/" + response.data.id);
+            navigate("/c/" + response.data.id + "/chat/" + response.data.sessionId);
 
         } catch (error) {
             console.error("Error during login:", error);

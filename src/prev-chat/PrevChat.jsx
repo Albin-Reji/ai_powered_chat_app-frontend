@@ -8,8 +8,8 @@ import { useParams } from "react-router-dom";
 
 function PrevChat() {
     const [messages, setMessages] = useState([]);
-    const { id, chat_id } = useParams();
-    console.log("Chat ID >>>", chat_id);
+    const { userId, sessionId } = useParams();
+    console.log("Chat ID >>>", sessionId);
     console.log("User UUID >>>", id);
 
 
@@ -29,7 +29,7 @@ function PrevChat() {
 
         try {
             const token = localStorage.getItem("authToken");
-            const response = await fetch("http://localhost:8082/api/chat", {
+            const response = await fetch("http://localhost:8082/api/chat/" + userId + "/" + sessionId, {
                 method: "POST",
                 credentials: "include",
                 headers: {
@@ -64,7 +64,7 @@ function PrevChat() {
         const fetchMessages = async () => {
             try {
                 const token = localStorage.getItem("authToken");
-                const response = await fetch("http://localhost:8082/api/chat/get-all", {
+                const response = await fetch(`http://localhost:8082/api/chat/get-all/${sessionId}`, {
                     method: "GET",
                     credentials: "include",
                     headers: {
@@ -78,17 +78,21 @@ function PrevChat() {
                 }
 
                 const data = await response.json();
-                console.log(data);
+                console.log("Fetched chat messages for session:", sessionId, data);
 
-                // Assuming response is an array of messages like: [{text: "...", sender: "..."}]
-                setChatData(data);
+                // Set messages so UI updates on session change
+                setMessages(data);
             } catch (error) {
                 console.error("Error fetching messages:", error);
             }
         };
 
-        fetchMessages();
-    }, []);
+
+        fetchMessages(); // Only call if sessionId exists
+
+    }, [sessionId]);
+
+
 
 
     useEffect(() => {
