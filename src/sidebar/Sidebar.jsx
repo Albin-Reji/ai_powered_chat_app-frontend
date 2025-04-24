@@ -21,28 +21,28 @@ const Sidebar = () => {
     fetch(`http://localhost:8082/api/chat/chat-history/${userId}`)
       .then(response => response.json())
       .then(data => {
-        // Process the data and generate the formatted items for display
-        const formattedItems = data.map(session => {
-          // Get the first message text from the user
-          const firstMessage = session.messages.find(
-            msg => msg.sender === 'You'
-          );
-          const messageText = firstMessage ? firstMessage.text : "No user message";
+        const formattedItems = data
+          .map(session => {
+            const firstMessage = session.messages.find(
+              msg => msg.sender === 'You'
+            );
+            const messageText = firstMessage ? firstMessage.text : "No user message";
+            const timeLabel = getTimeLabel(session.startedAt);
 
-          // Get the time label based on session start time
-          const timeLabel = getTimeLabel(session.startedAt);
+            return {
+              sessionId: session.sessionId,
+              messageText,
+              timeLabel,
+              startedAt: session.startedAt // 🔥 Keep this raw date for sorting
+            };
+          })
+          .sort((a, b) => new Date(b.startedAt) - new Date(a.startedAt)); // 🔄 Sort by recency
 
-          // Return the formatted label with the first message text
-          return {
-            timeLabel,
-            messageText,
-            sessionId: session.sessionId
-          };
-        });
         setItems(formattedItems);
       })
       .catch(error => console.error("Error fetching sidebar items:", error));
   }, [userId]);
+
 
   const handleItemClick = (chat_id) => {
     navigate(`/c/${userId}/chat/${chat_id}`);
