@@ -1,69 +1,57 @@
-// src/components/Sidebar.jsx
 import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import moment from 'moment'; // Use moment.js for easy date formatting
+import moment from "moment";
 import "./Sidebar.css";
 
-const Sidebar = () => {
-  const [items, setItems] = useState([]);
-  const { userId } = useParams();
-  const navigate = useNavigate();
+const Sidebar = ({ refreshTrigger, currentSessionId }) => {
+    const [items, setItems] = useState([]);
+    const { userId } = useParams();
+    const navigate = useNavigate();
 
-  const getTimeLabel = (sessionDate) => {
-    console.log("CURRENT DATE IS :" + sessionDate);
+    const getTimeLabel = (sessionDate) => {
+        return moment(sessionDate).fromNow(true);
+    };
 
-    return moment(sessionDate).fromNow(true); // e.g., "3 days ago", "a month ago"
-  };
+    useEffect(() => {
+        fetch(`http://localhost:8082/api/chat/chat-history/${userId}`)
+            .then(res => res.json())
+            .then(data => {
+                const formattedItems = data
+                    .map(session => {
+                        const firstMessage = session.messages.find(msg => msg.sender === "You");
+                        return {
+                            sessionId: session.sessionId,
+                            messageText: firstMessage ? firstMessage.text : "No message",
+                            timeLabel: getTimeLabel(session.startedAt),
+                            startedAt: session.startedAt
+                        };
+                    })
+                    .sort((a, b) => new Date(b.startedAt) - new Date(a.startedAt));
+                setItems(formattedItems);
+            })
+            .catch(err => console.error("Sidebar fetch error:", err));
+    }, [refreshTrigger, userId]);
 
+    const handleItemClick = (id) => {
+        navigate(`/c/${userId}/chat/${id}`);
+    };
 
-
-  useEffect(() => {
-    fetch(`http://localhost:8082/api/chat/chat-history/${userId}`)
-      .then(response => response.json())
-      .then(data => {
-        const formattedItems = data
-          .map(session => {
-            const firstMessage = session.messages.find(
-              msg => msg.sender === 'You'
-            );
-            const messageText = firstMessage ? firstMessage.text : "No user message";
-            const timeLabel = getTimeLabel(session.startedAt);
-
-            return {
-              sessionId: session.sessionId,
-              messageText,
-              timeLabel,
-              startedAt: session.startedAt // 🔥 Keep this raw date for sorting
-            };
-          })
-          .sort((a, b) => new Date(b.startedAt) - new Date(a.startedAt)); // 🔄 Sort by recency
-
-        setItems(formattedItems);
-      })
-      .catch(error => console.error("Error fetching sidebar items:", error));
-  }, [userId]);
-
-
-  const handleItemClick = (chat_id) => {
-    navigate(`/c/${userId}/chat/${chat_id}`);
-  };
-
-  return (
-    <div className="sidebar">
-      <div className="sidebar-title">Previous 7 Days</div>
-      <ul className="sidebar-list">
-        {items.map((item, index) => (
-          <li
-            key={index}
-            className="sidebar-item"
-            onClick={() => handleItemClick(item.sessionId)}  // Handle item click
-          >
-            <span className="time-label">{item.timeLabel}</span>: {item.messageText}
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
+    return (
+        <div className="sidebar">
+            <div className="sidebar-title">Previous 7 Days</div>
+            <ul className="sidebar-list">
+                {items.map((item, idx) => (
+                    <li
+                        key={idx}
+                        className={`sidebar-item ${item.sessionId === currentSessionId ? "active" : ""}`}
+                        onClick={() => handleItemClick(item.sessionId)}
+                    >
+                        <span className="time-label">{item.timeLabel}</span>: {item.messageText}
+                    </li>
+                ))}
+            </ul>
+        </div>
+    );
 };
 
 export default Sidebar;

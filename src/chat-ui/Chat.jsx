@@ -10,17 +10,43 @@ function Chat() {
     const [messages, setMessages] = useState([]);
     const { userId, sessionId } = useParams();
     const [refreshCount, setRefreshCount] = useState(0);
-
-    console.log("USER SESSION ID IS" + JSON.stringify(sessionId))
-    console.log("USER UUID IN CHAT JSX IS" + JSON.stringify(userId))
-    localStorage.setItem("userId", userId)
-    const [chatData, setChatData] = useState([]);
     const [input, setInput] = useState("");
     const [isLoading, setIsLoading] = useState(false);
+    const [showSidebar, setShowSidebar] = useState(false);
+
+    useEffect(() => {
+        const fetchMessages = async () => {
+            try {
+                const token = localStorage.getItem("authToken");
+                const response = await fetch(`http://localhost:8082/api/chat/get-all/${sessionId}`, {
+                    method: "GET",
+                    credentials: "include",
+                    headers: {
+                        "Authorization": `Bearer ${token}`,
+                        "Content-Type": "application/json"
+                    }
+                });
+
+                if (!response.ok) throw new Error("Failed to fetch messages");
+
+                const data = await response.json();
+                setMessages(data);
+            } catch (error) {
+                console.error("Error fetching messages:", error);
+            }
+        };
+
+        fetchMessages();
+    }, [sessionId]);
+
+    useEffect(() => {
+        hljs.highlightAll();
+    }, [messages]);
 
     const handleSend = async (e) => {
         e.preventDefault();
         if (!input.trim()) return;
+
         const currentInput = input;
         setInput("");
         setIsLoading(true);
@@ -43,13 +69,13 @@ function Chat() {
             const data = await response.json();
             const botMessage = { text: data.text, sender: "Ai" };
             setMessages((prev) => [...prev, botMessage]);
+
+            // Show sidebar after first message
+            if (!showSidebar) setShowSidebar(true);
+            setRefreshCount((prev) => prev + 1);
+
         } catch (error) {
             console.error("Error sending message:", error);
-            setMessages((prev) => [
-                ...prev,
-                { text: "Failed to get response", sender: "Ai" }
-            ]);
-            setRefreshCount((prev) => prev + 1);
         } finally {
             setIsLoading(false);
         }
@@ -62,51 +88,10 @@ function Chat() {
         }
     };
 
-    useEffect(() => {
-        const fetchMessages = async () => {
-            try {
-                const token = localStorage.getItem("authToken");
-                const response = await fetch("http://localhost:8082/api/chat/get-all/" + sessionId, {
-                    method: "GET",
-                    credentials: "include",
-                    headers: {
-                        "Authorization": `Bearer ${token}`,
-                        "Content-Type": "application/json"
-                    }
-                });
-
-                if (!response.ok) {
-                    throw new Error("Failed to fetch messages");
-                }
-
-                const data = await response.json();
-                console.log(data);
-                setMessages(data);
-                setRefreshCount((prev) => prev + 1);
-            } catch (error) {
-                console.error("Error fetching messages:", error);
-            }
-        };
-
-        // Initial fetch
-        fetchMessages();
-
-        // Poll every 3 seconds
-        const interval = setInterval(fetchMessages, 1000);
-
-        // Cleanup interval on unmount
-        return () => clearInterval(interval);
-    }, [sessionId]);  // Also rerun effect if sessionId changes
-
-
-    useEffect(() => {
-        hljs.highlightAll();
-    }, [messages]);
-
     return (
         <div className="layout">
-            <Sidebar key={refreshCount} />
-            <div className="chat-container" >
+            {<Sidebar refreshTrigger={refreshCount} currentSessionId={sessionId} />}
+            <div className="chat-container">
                 <div className="chat-header">GeminiGPT</div>
                 <div className="chat-body">
                     {messages.map((msg, index) => (

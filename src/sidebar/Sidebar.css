@@ -55,4 +55,30 @@
   color: #50a8c5; /* Light blue color */
   font-weight: bold;
 }
+.sidebar-item {
+  font-size: 15px;
+  padding: 5px 12px;
+  margin-bottom: 5px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  color: #f0f0f0;
+}
+
+.sidebar-item:hover {
+  background-color: #e0e0e0;
+  color: #3d3e3e;
+}
+
+/* 👇 Highlight the active tab */
+.sidebar-item.active {
+  background-color: #ffffff;
+  color: #1e1e1e;
+  font-weight: bold;
+}
+
+.time-label {
+  color: #50a8c5;
+  font-weight: bold;
+}
 
