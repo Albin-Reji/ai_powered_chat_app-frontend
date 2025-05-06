@@ -1,61 +1,57 @@
-/* src/components/Sidebar.css */
-
 .sidebar {
-    width: 260px;
-    height: 100vh;
-    background-color: #1e1e1e;
-    color: white;
-    padding: 20px;
-    box-sizing: border-box;
-    overflow-y: auto;
-  }
-  
-  .sidebar-title {
-    font-size: 14px;
-    font-weight: bold;
-    color: #f9f9f9;
-    margin-bottom: 16px;
-  }
-  
-  .sidebar-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-    
-  
-  .sidebar-item {
-    font-size: 15px;
-    padding: 5px 12px;
-    margin-bottom: 5px;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: background-color 0.2s ease;
-  }
-  
-  /* 🔥 Hover effect */
-  .sidebar-item:hover {
-    background-color: #e0e0e0; /* Light gray */
-  }
-  
-  .sidebar-item:hover {
-    color: #3d3e3e;
-  }
-  /* Sidebar.css */
-.sidebar-item {
-  cursor: pointer;
-  padding: 8px;
+  width: 260px;
+  height: 100vh;
+  background-color: #1e1e1e;
+  color: white;
+  padding: 20px;
+  box-sizing: border-box;
+  overflow-y: auto;
 }
 
-.sidebar-item:hover {
-  background-color: #f0f0f0;
-}
-
-.time-label {
-  color: #50a8c5; /* Light blue color */
+.sidebar-title {
+  font-size: 14px;
   font-weight: bold;
+  color: #f9f9f9;
+  margin-bottom: 16px;
 }
+
+.sidebar-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.add-button {
+  width: 30px;
+  height: 30px;
+  margin-left: 90%;
+  border-radius: 50%;
+  background-color: #2c2c2c; /* dark background */
+  color: white;
+  border: 1px solid #555;    /* subtle gray border */
+  font-size: 24px;            /* large plus icon */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.add-button:hover {
+  background-color: #6892ad;
+  transform: scale(1.05);
+}
+
+
+
+
 .sidebar-item {
+  position: relative;
   font-size: 15px;
   padding: 5px 12px;
   margin-bottom: 5px;
@@ -70,7 +66,6 @@
   color: #3d3e3e;
 }
 
-/* 👇 Highlight the active tab */
 .sidebar-item.active {
   background-color: #ffffff;
   color: #1e1e1e;
@@ -82,3 +77,54 @@
   font-weight: bold;
 }
 
+.options-anchor {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  font-size: 18px;
+  color: #999;
+  text-decoration: none;
+}
+
+.options-anchor:hover {
+  color: #ccc;
+}
+
+/* Dropdown menu */
+.dropdown-menu {
+  position: absolute;
+  top: 30px;
+  right: 10px;
+  background-color: #2c2c2c;
+  border: 1px solid #444;
+  border-radius: 6px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  z-index: 10;
+  min-width: 120px;
+  padding: 5px 0;
+}
+
+.dropdown-menu a {
+  text-decoration: none;
+  display: block;
+  padding: 8px 12px;
+  color: white;
+  font-size: 14px;
+}
+
+.dropdown-item:hover {
+  background-color: #444;
+}
+
+.dropdown-item.delete {
+  color: #ff4d4d;
+}
+
+.dropdown-item.update {
+  color: #4dc9ff;
+}
+
+/* Optional: Make content and options align well */
+.sidebar-content {
+  padding-right: 25px;
+}

@@ -1,35 +1,36 @@
 import React, { useState, useEffect } from "react";
+import { useParams } from "react-router-dom";
 import Message from "./Message";
-import "./ChatUI.css";
+import Sidebar from "../sidebar/Sidebar";
 import hljs from "highlight.js";
 import "highlight.js/styles/vs2015.css";
-import Sidebar from "../sidebar/Sidebar";
-import { useParams } from "react-router-dom";
+import "./ChatUI.css";
 
 function Chat() {
-    const [messages, setMessages] = useState([]);
     const { userId, sessionId } = useParams();
-    const [refreshCount, setRefreshCount] = useState(0);
+    const [messages, setMessages] = useState([]);
     const [input, setInput] = useState("");
     const [isLoading, setIsLoading] = useState(false);
     const [showSidebar, setShowSidebar] = useState(false);
+    const [refreshCount, setRefreshCount] = useState(0);
 
     useEffect(() => {
+        setMessages([]); // Clear messages on session change
+
         const fetchMessages = async () => {
             try {
                 const token = localStorage.getItem("authToken");
-                const response = await fetch(`http://localhost:8082/api/chat/get-all/${sessionId}`, {
+                const res = await fetch(`http://localhost:8082/api/chat/get-all/${sessionId}`, {
                     method: "GET",
                     credentials: "include",
                     headers: {
                         "Authorization": `Bearer ${token}`,
-                        "Content-Type": "application/json"
-                    }
+                        "Content-Type": "application/json",
+                    },
                 });
 
-                if (!response.ok) throw new Error("Failed to fetch messages");
-
-                const data = await response.json();
+                if (!res.ok) throw new Error("Failed to fetch messages");
+                const data = await res.json();
                 setMessages(data);
             } catch (error) {
                 console.error("Error fetching messages:", error);
@@ -61,18 +62,17 @@ function Chat() {
                 credentials: "include",
                 headers: {
                     "Authorization": `Bearer ${token}`,
-                    "Content-Type": "application/json"
+                    "Content-Type": "application/json",
                 },
-                body: JSON.stringify({ text: currentInput })
+                body: JSON.stringify({ text: currentInput }),
             });
 
             const data = await response.json();
             const botMessage = { text: data.text, sender: "Ai" };
             setMessages((prev) => [...prev, botMessage]);
 
-            // Show sidebar after first message
             if (!showSidebar) setShowSidebar(true);
-            setRefreshCount((prev) => prev + 1);
+            setRefreshCount((prev) => prev + 1); // Trigger sidebar refresh
 
         } catch (error) {
             console.error("Error sending message:", error);
@@ -90,7 +90,7 @@ function Chat() {
 
     return (
         <div className="layout">
-            {<Sidebar refreshTrigger={refreshCount} currentSessionId={sessionId} />}
+            <Sidebar refreshTrigger={refreshCount} currentSessionId={sessionId} />
             <div className="chat-container">
                 <div className="chat-header">GeminiGPT</div>
                 <div className="chat-body">
