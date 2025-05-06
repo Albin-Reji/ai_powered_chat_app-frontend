@@ -4,6 +4,43 @@
   height: 100vh;
   overflow: hidden;
 }
+.chat-header {
+  position: fixed;
+  top: 0;
+  left: 260px;
+  right: 0;
+  height: 64px;
+  background-color: #3a3838;
+  border-bottom: 1px solid #333;
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* changed from center to space-between */
+  padding: 0 20px; /* spacing for title and profile */
+  z-index: 1001;
+}
+
+.chat-title {
+  flex-grow: 1;
+  text-align: center;
+  margin-left: -40px; /* Adjust to visually center the title despite profile */
+}
+
+.profile-section {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.profile-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid white;
+}
+
 
 .chat-container {
   flex: 1;

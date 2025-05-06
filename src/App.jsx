@@ -5,10 +5,10 @@ import Login from './login-page/Login';
 import Chat from './chat-ui/Chat';
 import Success from './success-page/Success';
 import ErrorPage from './error-page/ErrorPage';
-import UserPage from './user-page/Userpage';
 import Logout from './logout/Logout';
 import Sidebar from './sidebar/Sidebar';
 import PrevChat from './prev-chat/PrevChat';
+import UserDetails from './user-page/UserDetails';
 
 function App() {
   const [count, setCount] = useState(0)
@@ -22,7 +22,7 @@ function App() {
           <Route path="/c/:userId/chat/:sessionId" element={<Chat />} />
           <Route path="/success" element={<Success />} />
           <Route path="/error" element={<ErrorPage />} />
-          <Route path="/user-info" element={<UserPage />} />
+          <Route path="/user-info" element={<UserDetails />} />
           <Route path="/logout" element={<Logout />} />
           <Route path="/sidebar" element={<Sidebar />} />
           <Route path="/chat/:id/:chat_id" element={< PrevChat />} />

@@ -57,6 +57,7 @@ function Chat() {
 
         try {
             const token = localStorage.getItem("authToken");
+
             const response = await fetch(`http://localhost:8082/api/chat/${userId}/${sessionId}`, {
                 method: "POST",
                 credentials: "include",
@@ -88,11 +89,47 @@ function Chat() {
         }
     };
 
+    const fetchUserDetails = async () => {
+        try {
+            const token = localStorage.getItem("authToken");
+            console.log("USER TOKEN ::" + token);
+            console.log("USER ID ::" + userId);
+            const res = await fetch(`http://localhost:8081/api/auth/user/${userId}`, {
+                method: "GET",
+                headers: {
+                    "Authorization": `Bearer ${token}`,
+                    "Content-Type": "application/json",
+                },
+
+            });
+
+            if (!res.ok) throw new Error("Failed to fetch user details");
+            const data = await res.json();
+            return data;
+        } catch (error) {
+            console.error("Error fetching user details:", error);
+            return null;
+        }
+    };
+    const [userDetails, setUserDetails] = useState(null);
+    const [showUserModal, setShowUserModal] = useState(false);
+
+    const handleSidebarToggle = async () => {
+        const data = await fetchUserDetails();
+        if (data) {
+            navigate("/user-info", { state: { user: data } });
+        }
+    };
+
+
     return (
         <div className="layout">
             <Sidebar refreshTrigger={refreshCount} currentSessionId={sessionId} />
             <div className="chat-container">
-                <div className="chat-header">GeminiGPT</div>
+                <div className="chat-header">
+                    <span className="chat-title">GeminiGPT</span>
+                </div>
+
                 <div className="chat-body">
                     {messages.map((msg, index) => (
                         <Message key={index} sender={msg.sender} text={msg.text} />
