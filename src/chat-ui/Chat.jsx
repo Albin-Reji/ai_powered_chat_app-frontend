@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import Message from "./Message";
 import Sidebar from "../sidebar/Sidebar";
 import hljs from "highlight.js";
@@ -7,6 +7,7 @@ import "highlight.js/styles/vs2015.css";
 import "./ChatUI.css";
 
 function Chat() {
+    const navigate = useNavigate();
     const { userId, sessionId } = useParams();
     const [messages, setMessages] = useState([]);
     const [input, setInput] = useState("");
@@ -97,7 +98,6 @@ function Chat() {
             const res = await fetch(`http://localhost:8081/api/auth/user/${userId}`, {
                 method: "GET",
                 headers: {
-                    "Authorization": `Bearer ${token}`,
                     "Content-Type": "application/json",
                 },
 
@@ -128,6 +128,13 @@ function Chat() {
             <div className="chat-container">
                 <div className="chat-header">
                     <span className="chat-title">GeminiGPT</span>
+                    <div className="profile-section" onClick={handleSidebarToggle}>
+                        <img
+                            src="/default-avatar.png" // Replace with actual avatar logic if available
+                            alt="Profile"
+                            className="profile-avatar"
+                        />
+                    </div>
                 </div>
 
                 <div className="chat-body">

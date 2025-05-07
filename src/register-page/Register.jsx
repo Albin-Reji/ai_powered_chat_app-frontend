@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import "./Register.css";
-import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import ErrorPage from "../error-page/ErrorPage";
 
@@ -57,6 +56,7 @@ const Register = () => {
     return (
         <div className="container">
             <div className="form-box">
+                <button className="back-btn" onClick={() => navigate(-1)}>← Back</button>
                 <h2>Get Started!</h2>
                 <p className="subtext">
                     Cost-effective, process driven web and mobile development for you and your clients.

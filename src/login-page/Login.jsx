@@ -51,6 +51,7 @@ const Login = () => {
     return (
         <div className="container">
             <div className="form-box">
+                <button className="back-btn" onClick={() => navigate(-1)}>← Back</button>
                 <h2>Welcome Back</h2>
                 <p className="subtext">Login to your account and continue your journey.</p>
                 <form onSubmit={handleSubmit}>

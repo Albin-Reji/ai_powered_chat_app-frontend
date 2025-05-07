@@ -9,6 +9,7 @@ import Logout from './logout/Logout';
 import Sidebar from './sidebar/Sidebar';
 import PrevChat from './prev-chat/PrevChat';
 import UserDetails from './user-page/UserDetails';
+import HomePage from './home-page/HomePage';
 
 function App() {
   const [count, setCount] = useState(0)
@@ -17,6 +18,7 @@ function App() {
     <>
       <Router>
         <Routes>
+          <Route path="/" element={<HomePage />} />
           <Route path="/register" element={<Register />} />
           <Route path="/login" element={<Login />} />
           <Route path="/c/:userId/chat/:sessionId" element={<Chat />} />
