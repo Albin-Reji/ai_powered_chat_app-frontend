@@ -130,10 +130,11 @@ function Chat() {
                     <span className="chat-title">GeminiGPT</span>
                     <div className="profile-section" onClick={handleSidebarToggle}>
                         <img
-                            src="/default-avatar.png" // Replace with actual avatar logic if available
+                            src="https://avatar.iran.liara.run/public?gender=male"
                             alt="Profile"
-                            className="profile-avatar"
+                            class="profile-avatar"
                         />
+
                     </div>
                 </div>
 

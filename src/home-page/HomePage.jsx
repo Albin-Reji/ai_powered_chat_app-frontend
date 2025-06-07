@@ -20,7 +20,7 @@ const HomePage = () => {
           </nav>
           <h2 className="hero-title">Get answers. Find inspiration. Be more productive.</h2>
           <p className="hero-desc">
-            Use ChatGPT to help you with writing, learning, brainstorming, coding, and more.
+            Use GeminiGPT to help you with writing, learning, brainstorming, coding, and more.
           </p>
           <button className="start-chatting">Start chatting</button>
         </div>
@@ -102,27 +102,7 @@ const HomePage = () => {
         </ul>
       </section>
 
-      <section className="collab-section">
-        <div className="feature-card">
-          <img src="/images/feature5.png" alt="Collaborate" />
-          <p>Collaborate on writing and code. Your ideas come to life faster with help from ChatGPT.</p>
-        </div>
-
-        <div className="feature-card">
-          <img src="/images/feature6.png" alt="Create Art" />
-          <p>Jumpstart art and create media. From visuals to voice and video, use ChatGPT to express yourself.</p>
-        </div>
-
-        <div className="feature-card">
-          <img src="/images/feature7.png" alt="Translate" />
-          <p>Translate or change tone. Your words, your voice — now with more reach.</p>
-        </div>
-
-        <div className="feature-card">
-          <img src="/images/feature8.png" alt="Understand Diagrams" />
-          <p>Tackle hard problems with diagrams and insights. Upload photos or docs and understand what’s inside with ChatGPT.</p>
-        </div>
-      </section>
+      
     </div>
   );
 };
